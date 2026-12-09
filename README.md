@@ -49,7 +49,7 @@ Sí. Linux puede preguntar antes de ejecutar un programa descargado. Eso es norm
 * Las preguntas salen **sin repetir**, y su progreso se guarda en la computadora.
 * **4 colores** y modo **claro u oscuro**.
 * El botón **Recomendar la app** copia la invitación para pegarla en WhatsApp o en un correo.
-* **Texto bíblico:** Reina-Valera 1909 · Dominio público.
+* **Texto bíblico:** Reina-Valera 1909 (ortografía actualizada) · Dominio público. Solo se actualizó la ortografía del texto de 1909 (por ejemplo, «fué» pasó a «fue»); las palabras y el sentido no cambiaron. Proyecto: [reina-valera-1909-ortografia-actualizada](https://github.com/RomuloCSR/reina-valera-1909-ortografia-actualizada).
 * **Gratis, sin anuncios, sin registro, sin recoger datos y funciona sin internet.**
 
 ## Enlaces
@@ -72,7 +72,7 @@ Todo lo que la app necesita está en este repositorio; no lee nada de otras carp
 |---|---|
 | `ui/` | la pantalla del quiz (HTML, CSS y JavaScript); `ui/dados/perguntas.js` se genera, no lo edite a mano |
 | `linux/src/app_linux.c` | la ventana de Linux (GTK 3 + WebKitGTK 4.1) que abre `ui/index.html` |
-| `linux/compilar.sh` / `linux/empacotar.sh` | compila `preguntas-biblicas` / genera `release-1.0/PreguntasBiblicas-Linux.tar.gz` |
+| `linux/compilar.sh` / `linux/empacotar.sh` | compila `preguntas-biblicas` / genera `release-1.1/PreguntasBiblicas-Linux.tar.gz` |
 | `linux/instalar-menu.sh` / `linux/desinstalar.sh` | van en el paquete con el mismo nombre |
 | `linux/testar-wslg.sh` | prueba en WSLg: abre cada pantalla, guarda una captura, prueba instalar y desinstalar |
 | `dados/preguntas-es/` | las preguntas, un archivo JSON por libro (01-GEN a 66-REV) |
@@ -90,9 +90,9 @@ wsl -e bash linux/empacotar.sh
 wsl -e bash linux/testar-wslg.sh
 ```
 
-La comprobación debe decir `RESULTADO: OK, iguais`. El paquete va a `release-1.0/PreguntasBiblicas-Linux.tar.gz` y las capturas a
-`release-1.0/_capturas/` (los dos fuera de git). La app guarda sus datos en `~/.local/share/preguntas-biblicas`.
+La comprobación debe decir `RESULTADO: OK, iguais`. El paquete va a `release-1.1/PreguntasBiblicas-Linux.tar.gz` y las capturas a
+`release-1.1/_capturas/` (los dos fuera de git). La app guarda sus datos en `~/.local/share/preguntas-biblicas`.
 
 ## Licencia
 
-El código y las preguntas están bajo la [GNU GPL v3](LICENSE). Los versículos vienen de un texto de dominio público (Reina-Valera 1909).
+El código y las preguntas están bajo la [GNU GPL v3](LICENSE). Los versículos vienen de un texto de dominio público (Reina-Valera 1909, ortografía actualizada, CC0).

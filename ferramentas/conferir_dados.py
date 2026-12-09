@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Preguntas Biblicas - apps 1.0: confere, campo a campo, que ui/dados/perguntas.js e igual aos 66 JSON
+"""Preguntas Biblicas - apps 1.1: confere, campo a campo, que ui/dados/perguntas.js e igual aos 66 JSON
 de dados/preguntas-es (id, question, options, correct, lesson, na mesma ordem) e que a pista, a
 referencia e o texto de cada versiculo sao os mesmos do site (dados/site/todas.js, copia do site
 /preguntas-biblicas/), inclusive a resposta certa guardada la de forma codificada.
+Confere tambem que o texto de cada versiculo e igual, byte a byte, ao arquivo Reina-Valera 1909
+(ortografia actualizada) de fontes/rv1909-actualizada/ (intervalo 13:8-9 = "8 <texto> 9 <texto>", como no site).
 Uso (WSL, na raiz do repositorio):  python3 -B ferramentas/conferir_dados.py
 Saida final: "RESULTADO: OK, iguais" ou "RESULTADO: FALHOU".
 """
@@ -19,6 +21,37 @@ SITE = os.path.join(RAIZ, "dados", "site")
 JS = os.path.join(RAIZ, "ui", "dados", "perguntas.js")
 PREFIXO = "window.QUIZ_DADOS = "
 CAMPOS = ("id", "question", "options", "correct", "lesson")
+VPL = os.path.join(RAIZ, "fontes", "rv1909-actualizada", "rv1909-ortografia-actualizada_vpl.txt")
+RE_LINHA = re.compile(r"^(\S+) (\d+):(\d+) ?(.*)$")
+RE_REF = re.compile(r"(\d+):(\d+)(?:-(\d+))?$")
+
+
+def ler_vpl():
+    """{numero do livro (1-66): {(cap, vers): texto}}; os livros vem na ordem 1-66 do arquivo."""
+    livros, codigos = {}, []
+    for linha in open(VPL, encoding="utf-8"):
+        m = RE_LINHA.match(linha.rstrip("\n"))
+        if not m:
+            continue
+        if m.group(1) not in codigos:
+            codigos.append(m.group(1))
+        livros.setdefault(len(codigos), {})[(int(m.group(2)), int(m.group(3)))] = m.group(4)
+    return livros
+
+
+def texto_vpl(vpl, num, ref):
+    m = RE_REF.search(ref)
+    if not m:
+        return None
+    cap, ini = int(m.group(1)), int(m.group(2))
+    fim = int(m.group(3) or ini)
+    partes = [vpl.get(num, {}).get((cap, v), "") for v in range(ini, fim + 1)]
+    if any(not p.strip() for p in partes):
+        return None
+    if fim == ini:
+        return partes[0]
+    # intervalo, como no site: "8 <texto do 8> 9 <texto do 9>"
+    return " ".join(f"{v} {p}" for v, p in zip(range(ini, fim + 1), partes))
 
 
 def certo_do_site(q):
@@ -37,7 +70,10 @@ def main():
         if m:
             todas[int(m.group(1))] = {q["id"]: q for q in json.loads(m.group(2))}
 
+    vpl = ler_vpl()
     erros = []
+    if len(vpl) != 66:
+        erros.append(f"VPL: {len(vpl)} livros, esperava 66")
     arquivos = sorted(glob.glob(os.path.join(ES, "[0-9][0-9]-*.json")))
     if len(arquivos) != 66 or len(app["livros"]) != 66:
         erros.append(f"livros: json={len(arquivos)} app={len(app['livros'])}")
@@ -69,6 +105,9 @@ def main():
                 erros.append(f"{o['id']}: ref do JSON ({o['ref']}) nao esta na referencia {s['v']}")
             if a["text"] != s["t"] or not s["t"].strip():
                 erros.append(f"{o['id']}: texto do versiculo diferente do site")
+            campos += 1
+            if texto_vpl(vpl, livro["num"], s["v"]) != a["text"]:
+                erros.append(f"{o['id']}: texto do versiculo diferente da RV1909 actualizada ({s['v']})")
             if certo_do_site(s) != o["correct"]:
                 erros.append(f"{o['id']}: resposta certa diferente do site")
     total_app = sum(len(l["perguntas"]) for l in app["livros"])

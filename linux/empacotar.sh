@@ -1,12 +1,12 @@
 #!/bin/bash
-# empacotar.sh - gera release-1.0/PreguntasBiblicas-Linux.tar.gz (pasta PreguntasBiblicas com o
+# empacotar.sh - gera release-1.1/PreguntasBiblicas-Linux.tar.gz (pasta PreguntasBiblicas com o
 # programa preguntas-biblicas, ui/, icone, instalar-menu.sh, desinstalar.sh e LEAME.txt).
 # A pasta ui/ e copiada de ui/ (raiz do repositorio) a cada vez (nao duplique a mao).
 # Uso (WSL, na raiz do repositorio):  bash linux/empacotar.sh [nome.tar.gz]
 set -e
 cd "$(dirname "$0")"
 NOME="${1:-PreguntasBiblicas-Linux.tar.gz}"
-SAIDA="$(cd .. && pwd)/release-1.0"  # raiz deste repositorio
+SAIDA="$(cd .. && pwd)/release-1.1"  # raiz deste repositorio
 mkdir -p "$SAIDA"
 
 # Compila numa pasta do Linux (no disco do Windows as permissoes nao funcionam)
@@ -26,7 +26,7 @@ cp desinstalar.sh "$P/desinstalar.sh"
 sed -i 's/\r$//' "$P/instalar-menu.sh" "$P/desinstalar.sh"
 
 cat > "$P/LEAME.txt" <<'EOF'
-Preguntas Bíblicas - Sabiduría y Conocimiento - App para Linux 1.0
+Preguntas Bíblicas - Sabiduría y Conocimiento - App para Linux 1.1
 
 PARA ABRIR
 Haga doble clic en "preguntas-biblicas" (si pregunta, elija "Ejecutar").
@@ -50,7 +50,9 @@ Si dice que el archivo no es ejecutable, en la Terminal, dentro de esta carpeta:
 NECESITA
 Ubuntu 24.04 o más nuevo, u otro Linux parecido.
 
-Texto bíblico: Reina-Valera 1909 · Dominio público
+Texto bíblico: Reina-Valera 1909 (ortografía actualizada) · Dominio público
+Solo se actualizó la ortografía; las palabras y el sentido no cambiaron.
+Proyecto del texto: https://github.com/RomuloCSR/reina-valera-1909-ortografia-actualizada
 Proyecto abierto: https://github.com/RomuloCSR/preguntas-biblicas-linux-app
 Sitio: https://www.biblialivre.app.br/preguntas-biblicas/
 Gratis, sin anuncios y sin recoger datos.
