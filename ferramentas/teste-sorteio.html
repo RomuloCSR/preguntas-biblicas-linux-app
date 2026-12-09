@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Preguntas Biblicas apps 1.0: teste do sorteio sem repetir e do fluxo da tela (nao vai para os apps).
+<!-- Preguntas Biblicas apps 1.1: teste do sorteio sem repetir e do fluxo da tela (nao vai para os apps).
      Copiado do teste do Bible Quiz. Abra no navegador (Edge ou Chrome). -->
 <html lang="es"><head><meta charset="utf-8"><title>Prueba del sorteo</title></head>
 <body><pre id="r">running...</pre>
@@ -167,7 +167,9 @@
         var ind = fr.contentWindow.QuizIndicarTexto();
         ok(ind.indexOf("Descargue aquí:\nAndroid (celular): https://github.com/RomuloCSR/preguntas-biblicas-celular-android-apk\nWindows (computadora): https://github.com/RomuloCSR/preguntas-biblicas-windows-app\nLinux (computadora): https://github.com/RomuloCSR/preguntas-biblicas-linux-app\n\nJuegue en el sitio: https://www.biblialivre.app.br/preguntas-biblicas/\n") > 0 && !/\.apk|releases/.test(ind) && /PayPal: rocosari@gmail\.com$/.test(ind) && !/PIX/i.test(ind), "Recomendar la app: 3 links dos apps, site e PayPal, sem PIX e sem linha do .apk");
         var sob = fr.contentWindow.document.getElementById("sobre").innerHTML;
-        ok(sob.indexOf('href="https://github.com/RomuloCSR/preguntas-biblicas-linux-app"') > 0 && sob.indexOf('href="https://github.com/RomuloCSR/preguntas-biblicas-linux-app/issues"') > 0 && sob.indexOf('Versión de la app 1.0') > 0 && sob.indexOf("¿Encontró un error? Avise solo por GitHub, en la pestaña") >= 0, "Acerca de: GitHub e Issues de preguntas-biblicas-linux-app, Versión de la app 1.0");
+        ok(sob.indexOf('href="https://github.com/RomuloCSR/preguntas-biblicas-linux-app"') > 0 && sob.indexOf('href="https://github.com/RomuloCSR/preguntas-biblicas-linux-app/issues"') > 0 && sob.indexOf('Versión de la app 1.1') > 0 && sob.indexOf("¿Encontró un error? Avise solo por GitHub, en la pestaña") >= 0, "Acerca de: GitHub e Issues de preguntas-biblicas-linux-app, Versión de la app 1.1");
+        var ed = fr.contentWindow.document.querySelector(".edicao").textContent;
+        ok(ed === "Texto bíblico: Reina-Valera 1909 (ortografía actualizada) · Dominio público" && sob.indexOf('href="https://github.com/RomuloCSR/reina-valera-1909-ortografia-actualizada"') > 0 && ind.indexOf("Reina-Valera 1909, ortografía actualizada") > 0, "RV1909 ortografia actualizada: texto na tela, link no Acerca de e no Recomendar");
       } catch (e) { ok(false, "versiculos: erro: " + e.message); }
       fim();
     };

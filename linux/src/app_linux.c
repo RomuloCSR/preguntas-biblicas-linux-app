@@ -1,5 +1,5 @@
 /* =============================================================================
-- PROJETO: Preguntas Bíblicas - Aplicativo para Linux 1.0
+- PROJETO: Preguntas Bíblicas - Aplicativo para Linux 1.1
 - OBJETIVO: Janela GTK + WebKitGTK que abre a tela única do quiz (ui/index.html).
 -           Estrutura copiada do Bible Quiz para Linux 1.1, sem kernel.
 - AUTOR: Romulo CSR (GitHub: RomuloCSR)
